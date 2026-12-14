@@ -16,7 +16,19 @@ const CONFIG = {
   preco: "27",                                    // só o número, sem R$
   parcelas: "",                                   // ex.: "3x de R$ 9,90" (deixe vazio para esconder)
   video: "vsl.mp4",                               // link do vídeo: .mp4, YouTube ou embed (deixe vazio para mostrar a imagem)
-  pixel: "1120422277765458"                       // ID do Pixel do Meta
+  pixel: "1120422277765458",                      // ID do Pixel do Meta
+
+  // PLANO BÁSICO (só as 120 receitas). O card só aparece quando os dois campos estiverem preenchidos.
+  precoBasico: "",                                // ex.: "17"
+  checkoutBasico: "",                             // link do checkout do Básico na Kiwify
+
+  // DEPOIMENTOS REAIS (só com autorização). A seção só aparece quando houver pelo menos um.
+  // Exemplo: { nome: "Ana", cidade: "Manaus", texto: "Fiz a crepioca...", foto: "fotos/dep-ana.jpg" }
+  // Para print de conversa: { print: "fotos/print1.jpg" }
+  depoimentos: [],
+
+  // QUEM CRIOU. A seção só aparece quando o texto estiver preenchido.
+  criador: { nome: "", foto: "fotos/criador.jpg", texto: "" }
 };
 /* ======================================================== */
 </script>
@@ -171,6 +183,66 @@ details p{padding:0 16px 16px;font-size:14.5px;color:#444}
 footer{background:#06140e;color:#8aa197;font-size:11.5px;text-align:center;padding:26px 20px 110px;line-height:1.6}
 footer p{margin-bottom:8px}
 
+/* receitas com foto */
+.rec-grade{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.rec{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--borda);box-shadow:0 6px 16px rgba(0,0,0,.06)}
+.rec .ft{position:relative;aspect-ratio:1/1;background:linear-gradient(140deg,var(--c1),var(--c2));display:grid;place-items:center}
+.rec .ft span{font-size:46px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.rec .ft img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rec .tx{padding:10px 11px 12px}
+.rec h3{font-family:Montserrat,Inter,sans-serif;font-size:13.5px;font-weight:800;line-height:1.2;margin-bottom:7px}
+.rec .mt{display:flex;flex-wrap:wrap;gap:5px}
+.rec .mt b{font-size:11px;font-weight:700;background:#f0faf4;color:var(--verde3);border-radius:7px;padding:3px 7px}
+.rec-nota{font-size:12px;color:var(--cinza);text-align:center;margin-top:12px}
+
+/* depoimentos */
+.deps{display:grid;gap:12px;margin-top:18px}
+.dep{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:16px}
+.dep .quem{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.dep .quem img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--creme)}
+.dep .quem b{display:block;font-size:14.5px}
+.dep .quem small{color:var(--cinza);font-size:12.5px}
+.dep p{font-size:14.5px;color:#333}
+.dep.print{padding:8px}
+.dep.print img{border-radius:10px;width:100%}
+
+/* quem criou */
+.criador{display:flex;gap:16px;align-items:flex-start}
+.criador img{flex:none;width:110px;height:140px;border-radius:16px;object-fit:cover;background:var(--creme);box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.criador h2{font-size:22px;margin-bottom:8px}
+.criador p{font-size:14.5px;color:#333;white-space:pre-line}
+
+/* planos */
+.planos{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+.planos.um{grid-template-columns:1fr}
+.plano{background:#fff;color:var(--tinta);border-radius:18px;padding:16px 12px;display:flex;flex-direction:column;position:relative;border:2px solid #dfe6e2}
+.plano.top{border:3px solid var(--ouro);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.plano .selo-rec{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--verm);color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.06em;border-radius:999px;padding:5px 10px}
+.plano .nome{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:17px;text-align:center;margin:4px 0 2px}
+.plano .desc{font-size:12px;color:var(--cinza);text-align:center;margin-bottom:10px}
+.plano ul{list-style:none;margin:0 0 12px;flex:1}
+.plano li{font-size:12.5px;padding:5px 0 5px 20px;position:relative;border-bottom:1px dashed #eee;line-height:1.3}
+.plano li::before{content:"✓";position:absolute;left:0;top:5px;color:#1fa463;font-weight:900}
+.plano li.no{color:#aaa;text-decoration:line-through}
+.plano li.no::before{content:"✕";color:#d33}
+.plano .pr{text-align:center;margin-bottom:12px}
+.plano .pr small{display:block;font-size:11.5px;color:var(--cinza)}
+.plano .pr b{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:36px;color:var(--verde3);line-height:1.05}
+.plano .pr b sup{font-size:15px;vertical-align:top;position:relative;top:6px;margin-right:2px}
+.plano .cta{font-size:14px;padding:15px 8px;box-shadow:0 6px 0 #c44a00}
+.plano .cta.cinza{background:linear-gradient(180deg,#56635d,#3d4843);box-shadow:0 6px 0 #222;animation:none}
+.planos.um .plano{padding:22px 18px}
+.planos.um .plano li{font-size:14.5px}
+.planos.um .plano .pr b{font-size:52px}
+.planos.um .plano .cta{font-size:17px;padding:18px 12px}
+.unico2{text-align:center;margin-top:12px;font-size:12px;font-weight:700;color:var(--ouro2)}
+
+/* como o acesso chega */
+.acesso{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:22px}
+.acesso div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:12px 8px;text-align:center;font-size:12.5px;color:#dfe9e4;line-height:1.3}
+.acesso div b{display:block;font-size:24px;margin-bottom:4px}
+.acesso div i{display:block;font-style:normal;font-weight:800;color:var(--ouro2);font-size:11px;letter-spacing:.08em;margin-bottom:3px}
+
 /* barra fixa */
 .fixa{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(11,34,25,.96);backdrop-filter:blur(8px);border-top:1px solid rgba(245,184,46,.35);transform:translateY(120%);transition:transform .3s}
 .fixa.on{transform:none}
@@ -183,7 +255,7 @@ footer p{margin-bottom:8px}
 <body>
 <div class="pagina">
 
-  <div class="faixa">⚡ <b>PREÇO DE LANÇAMENTO 2027</b> • acesso imediato no celular</div>
+  <div class="faixa">⚡ <b>PREÇO DE LANÇAMENTO ATÉ 31 DE DEZEMBRO</b> • acesso imediato no celular</div>
 
   <!-- HERO -->
   <header class="hero">
@@ -194,6 +266,23 @@ footer p{margin-bottom:8px}
     <a class="cta" data-cta href="#oferta">Quero minha semana resolvida<small>Acesso imediato • Pagamento único</small></a>
     <div class="selos"><span>✅ Acesso na hora</span><span>🛡️ Garantia de 7 dias</span><span>🔒 Compra segura</span></div>
   </header>
+
+  <!-- RECEITAS COM FOTO -->
+  <section class="sec" style="padding-bottom:30px">
+    <div class="centro"><span class="tag">Receitas do e-book</span><h2 class="h" style="font-size:25px">Olha o que você vai <span class="marca">comer essa semana</span></h2></div>
+    <div class="rec-grade">
+      <div class="rec"><div class="ft" style="--c1:#2f7a5c;--c2:#123528"><span>🍳</span><img src="fotos/001.jpg" alt="Crepioca de Frango com Requeijão Light" onerror="this.remove()"></div><div class="tx"><h3>Crepioca de Frango com Requeijão Light</h3><div class="mt"><b>⏱ 10 min</b><b>💪 23g proteína</b></div></div></div>
+      <div class="rec"><div class="ft" style="--c1:#2f7a5c;--c2:#123528"><span>🍳</span><img src="fotos/005.jpg" alt="Omelete de Claras com Espinafre" onerror="this.remove()"></div><div class="tx"><h3>Omelete de Claras com Espinafre</h3><div class="mt"><b>⏱ 10 min</b><b>💪 23g proteína</b></div></div></div>
+      <div class="rec"><div class="ft" style="--c1:#2f7a5c;--c2:#123528"><span>🥞</span><img src="fotos/002.jpg" alt="Panqueca de Banana e Aveia" onerror="this.remove()"></div><div class="tx"><h3>Panqueca de Banana e Aveia</h3><div class="mt"><b>⏱ 10 min</b><b>💪 11g proteína</b></div></div></div>
+      <div class="rec"><div class="ft" style="--c1:#b33a3a;--c2:#6b1717"><span>🍗</span><img src="fotos/037.jpg" alt="Frango à Parmegiana Fit de Forno" onerror="this.remove()"></div><div class="tx"><h3>Frango à Parmegiana Fit de Forno</h3><div class="mt"><b>⏱ 40 min</b><b>💪 36g proteína</b></div></div></div>
+      <div class="rec"><div class="ft" style="--c1:#b33a3a;--c2:#6b1717"><span>🍗</span><img src="fotos/021.jpg" alt="Frango Assado com Ervas e Laranja" onerror="this.remove()"></div><div class="tx"><h3>Frango Assado com Ervas e Laranja</h3><div class="mt"><b>⏱ 50 min</b><b>💪 35g proteína</b></div></div></div>
+      <div class="rec"><div class="ft" style="--c1:#b33a3a;--c2:#6b1717"><span>🐟</span><img src="fotos/028.jpg" alt="Salmão com Crosta de Gergelim" onerror="this.remove()"></div><div class="tx"><h3>Salmão com Crosta de Gergelim</h3><div class="mt"><b>⏱ 25 min</b><b>💪 27g proteína</b></div></div></div>
+      <div class="rec"><div class="ft" style="--c1:#3c8f8a;--c2:#16514d"><span>🥑</span><img src="fotos/084.jpg" alt="Lasanha de Abobrinha com Ricota" onerror="this.remove()"></div><div class="tx"><h3>Lasanha de Abobrinha com Ricota</h3><div class="mt"><b>⏱ 40 min</b><b>💪 8g proteína</b></div></div></div>
+      <div class="rec"><div class="ft" style="--c1:#d97a8a;--c2:#8c2f45"><span>🍫</span><img src="fotos/066.jpg" alt="Brownie Fit de Batata-Doce e Cacau" onerror="this.remove()"></div><div class="tx"><h3>Brownie Fit de Batata-Doce e Cacau</h3><div class="mt"><b>⏱ 35 min</b><b>💪 4g proteína</b></div></div></div>
+      <div class="rec"><div class="ft" style="--c1:#d97a8a;--c2:#8c2f45"><span>🍰</span><img src="fotos/077.jpg" alt="Brigadeiro de Colher com Cacau" onerror="this.remove()"></div><div class="tx"><h3>Brigadeiro de Colher com Cacau</h3><div class="mt"><b>⏱ 15 min</b><b>💪 6g proteína</b></div></div></div>
+    </div>
+    <p class="rec-nota">Tempo de preparo e proteína por porção, como estão no e-book. São 9 das 120 receitas.</p>
+  </section>
 
   <!-- DOR -->
   <section class="sec dor">
@@ -268,37 +357,67 @@ footer p{margin-bottom:8px}
     </div>
   </section>
 
+  <!-- DEPOIMENTOS (aparece quando CONFIG.depoimentos tiver itens) -->
+  <section class="sec" id="depoimentos" hidden>
+    <div class="centro"><span class="tag">Quem já fez</span><h2 class="h" style="font-size:25px">O que estão achando das receitas</h2></div>
+    <div class="deps" id="depsLista"></div>
+  </section>
+
+  <!-- QUEM CRIOU (aparece quando CONFIG.criador.texto estiver preenchido) -->
+  <section class="sec" id="criador" hidden style="background:var(--creme)">
+    <div class="criador"><img id="criadorFoto" alt="" onerror="this.remove()"><div><span class="tag">Quem criou</span><h2 class="h" id="criadorNome"></h2><p id="criadorTexto"></p></div></div>
+  </section>
+
   <!-- CONTAS -->
   <section class="sec contas">
     <span class="tag">Faz as contas comigo</span>
-    <h2 class="h">Um único pedido de delivery já custa mais que isso.</h2>
-    <p>Um lanche no aplicativo facilmente passa de <b>R$ 35</b>. E acaba em 15 minutos.</p>
+    <h2 class="h">Quanto o delivery te custa no mês?</h2>
+    <p>Quem pede delivery <b>4 vezes por semana</b>, a uns <b>R$ 35</b> por pedido, gasta <b>mais de R$ 500 no mês</b>.</p>
     <p>Aqui você paga <b class="js-preco">R$ 27</b> <b>uma vez só</b> e leva receitas, cardápio e plano de marmitas pra usar o ano inteiro.</p>
     <p class="big">Menos que um delivery. Para a semana inteira, toda semana.</p>
   </section>
 
   <!-- OFERTA -->
   <section class="sec oferta" id="oferta">
-    <div class="centro" style="margin-bottom:20px"><span class="tag" style="color:var(--ouro2)">Oferta de lançamento</span><h2 class="h" style="font-size:27px">Comece a semana que vem já organizada</h2></div>
-    <div class="caixa">
-      <div class="topo">120 Receitas Fitness • Edição 2027</div>
-      <ul class="inclui">
-        <li>120 receitas fitness em 6 capítulos</li>
-        <li>Cardápio de 7 dias pronto</li>
-        <li>Plano de 10 marmitas em cerca de 2 horas</li>
-        <li>Lista de compras interativa</li>
-        <li>Cada receita em PDF</li>
-        <li>Guia de congelamento e rotina</li>
-        <li>Acesso imediato no celular</li>
-      </ul>
-      <div class="preco">
-        <div class="de">Tudo isso por apenas</div>
-        <div class="valor"><sup>R$</sup><span class="js-preco-num">27</span></div>
-        <div class="parc js-parc"></div>
-        <span class="unico">PAGAMENTO ÚNICO • SEM MENSALIDADE</span>
+    <div class="centro" style="margin-bottom:20px"><span class="tag" style="color:var(--ouro2)">Preço de lançamento até 31 de dezembro</span><h2 class="h" style="font-size:27px">Comece a semana que vem já organizada</h2></div>
+    <div class="planos" id="planos">
+      <div class="plano" id="planoBasico">
+        <div class="nome">Básico</div>
+        <div class="desc">Só as receitas</div>
+        <ul>
+          <li>120 receitas fitness</li>
+          <li>Busca por ingrediente</li>
+          <li>Cada receita em PDF</li>
+          <li class="no">Cardápio de 7 dias</li>
+          <li class="no">10 marmitas em 2 horas</li>
+          <li class="no">Lista de compras</li>
+          <li class="no">Guia de congelamento</li>
+        </ul>
+        <div class="pr"><small>pagamento único</small><b><sup>R$</sup><span class="js-preco-basico">--</span></b></div>
+        <a class="cta cinza" id="ctaBasico" href="#">Quero o Básico</a>
       </div>
-      <a class="cta" data-cta href="#">Quero acessar agora<small>Liberação imediata após o pagamento</small></a>
-      <div class="pag"><span>PIX</span><span>Cartão de crédito</span><span>🔒 Ambiente seguro</span></div>
+      <div class="plano top">
+        <span class="selo-rec">⭐ MAIS RECOMENDADO</span>
+        <div class="nome">Completo</div>
+        <div class="desc">A semana inteira resolvida</div>
+        <ul>
+          <li>120 receitas fitness</li>
+          <li>Busca por ingrediente</li>
+          <li>Cada receita em PDF</li>
+          <li>Cardápio de 7 dias</li>
+          <li>10 marmitas em 2 horas</li>
+          <li>Lista de compras interativa</li>
+          <li>Guia de congelamento e rotina</li>
+        </ul>
+        <div class="pr"><small>pagamento único</small><b><sup>R$</sup><span class="js-preco-num">27</span></b><div class="parc js-parc" style="font-size:12px;color:var(--cinza)"></div></div>
+        <a class="cta" data-cta href="#">Quero o Completo</a>
+      </div>
+    </div>
+    <div class="unico2">PAGAMENTO ÚNICO • SEM MENSALIDADE • PIX OU CARTÃO • 🔒 AMBIENTE SEGURO</div>
+    <div class="acesso">
+      <div><b>💳</b><i>PASSO 1</i>Você paga por Pix ou cartão</div>
+      <div><b>📩</b><i>PASSO 2</i>Recebe o acesso no e-mail em poucos minutos</div>
+      <div><b>📱</b><i>PASSO 3</i>Abre no celular e já começa</div>
     </div>
   </section>
 
@@ -348,6 +467,31 @@ footer p{margin-bottom:8px}
   document.querySelectorAll(".js-preco-num").forEach(e => e.textContent = CONFIG.preco);
   const parc = document.querySelector(".js-parc");
   if (CONFIG.parcelas) parc.textContent = "ou " + CONFIG.parcelas; else parc.remove();
+
+  // plano básico (só aparece com preço e link preenchidos)
+  const pb = document.getElementById("planoBasico");
+  if (CONFIG.precoBasico && CONFIG.checkoutBasico) {
+    document.querySelector(".js-preco-basico").textContent = CONFIG.precoBasico;
+    const cb = document.getElementById("ctaBasico"); cb.href = CONFIG.checkoutBasico;
+    cb.addEventListener("click", () => { try { if (window.fbq) fbq("track", "InitiateCheckout", { content_name: "Basico" }); } catch (e) {} });
+  } else { pb.remove(); document.getElementById("planos").classList.add("um"); }
+
+  // depoimentos reais
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  if (CONFIG.depoimentos && CONFIG.depoimentos.length) {
+    document.getElementById("depsLista").innerHTML = CONFIG.depoimentos.map(d => d.print
+      ? `<div class="dep print"><img src="${esc(d.print)}" alt="Print de depoimento" loading="lazy"></div>`
+      : `<div class="dep"><div class="quem">${d.foto ? `<img src="${esc(d.foto)}" alt="" onerror="this.remove()">` : ""}<div><b>${esc(d.nome || "")}</b><small>${esc(d.cidade || "")}</small></div></div><p>${esc(d.texto || "")}</p></div>`).join("");
+    document.getElementById("depoimentos").hidden = false;
+  }
+
+  // quem criou
+  if (CONFIG.criador && CONFIG.criador.texto) {
+    document.getElementById("criadorNome").textContent = CONFIG.criador.nome || "";
+    document.getElementById("criadorTexto").textContent = CONFIG.criador.texto;
+    const f = document.getElementById("criadorFoto"); if (CONFIG.criador.foto) f.src = CONFIG.criador.foto; else f.remove();
+    document.getElementById("criador").hidden = false;
+  }
 
   // links de checkout (o primeiro botão do topo leva até a oferta)
   document.querySelectorAll("[data-cta]").forEach(a => {
