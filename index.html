@@ -18,9 +18,6 @@ const CONFIG = {
   video: "vsl.mp4",                               // link do vídeo: .mp4, YouTube ou embed (deixe vazio para mostrar a imagem)
   pixel: "1120422277765458",                      // ID do Pixel do Meta
 
-  // PLANO BÁSICO (só as 120 receitas). O card só aparece quando os dois campos estiverem preenchidos.
-  precoBasico: "",                                // ex.: "17"
-  checkoutBasico: "",                             // link do checkout do Básico na Kiwify
 
   // DEPOIMENTOS REAIS (só com autorização). A seção só aparece quando houver pelo menos um.
   // Exemplo: { nome: "Ana", cidade: "Manaus", texto: "Fiz a crepioca...", foto: "fotos/dep-ana.jpg" }
@@ -380,40 +377,26 @@ footer p{margin-bottom:8px}
   <!-- OFERTA -->
   <section class="sec oferta" id="oferta">
     <div class="centro" style="margin-bottom:20px"><span class="tag" style="color:var(--ouro2)">Preço de lançamento até 31 de dezembro</span><h2 class="h" style="font-size:27px">Comece a semana que vem já organizada</h2></div>
-    <div class="planos" id="planos">
-      <div class="plano" id="planoBasico">
-        <div class="nome">Básico</div>
-        <div class="desc">Só as receitas</div>
-        <ul>
-          <li>120 receitas fitness</li>
-          <li>Busca por ingrediente</li>
-          <li>Cada receita em PDF</li>
-          <li class="no">Cardápio de 7 dias</li>
-          <li class="no">10 marmitas em 2 horas</li>
-          <li class="no">Lista de compras</li>
-          <li class="no">Guia de congelamento</li>
-        </ul>
-        <div class="pr"><small>pagamento único</small><b><sup>R$</sup><span class="js-preco-basico">--</span></b></div>
-        <a class="cta cinza" id="ctaBasico" href="#">Quero o Básico</a>
+    <div class="caixa">
+      <div class="topo">120 Receitas Fitness • Edição 2027</div>
+      <ul class="inclui">
+        <li>120 receitas fitness em 6 capítulos</li>
+        <li>Cardápio de 7 dias pronto</li>
+        <li>Plano de 10 marmitas em cerca de 2 horas</li>
+        <li>Lista de compras interativa</li>
+        <li>Cada receita em PDF</li>
+        <li>Guia de congelamento e rotina</li>
+        <li>Acesso imediato no celular</li>
+      </ul>
+      <div class="preco">
+        <div class="de">Tudo isso por apenas</div>
+        <div class="valor"><sup>R$</sup><span class="js-preco-num">27</span></div>
+        <div class="parc js-parc"></div>
+        <span class="unico">PAGAMENTO ÚNICO • SEM MENSALIDADE</span>
       </div>
-      <div class="plano top">
-        <span class="selo-rec">⭐ MAIS RECOMENDADO</span>
-        <div class="nome">Completo</div>
-        <div class="desc">A semana inteira resolvida</div>
-        <ul>
-          <li>120 receitas fitness</li>
-          <li>Busca por ingrediente</li>
-          <li>Cada receita em PDF</li>
-          <li>Cardápio de 7 dias</li>
-          <li>10 marmitas em 2 horas</li>
-          <li>Lista de compras interativa</li>
-          <li>Guia de congelamento e rotina</li>
-        </ul>
-        <div class="pr"><small>pagamento único</small><b><sup>R$</sup><span class="js-preco-num">27</span></b><div class="parc js-parc" style="font-size:12px;color:var(--cinza)"></div></div>
-        <a class="cta" data-cta href="#">Quero o Completo</a>
-      </div>
+      <a class="cta" data-cta href="#">Quero acessar agora<small>Liberação imediata após o pagamento</small></a>
+      <div class="pag"><span>PIX</span><span>Cartão de crédito</span><span>🔒 Ambiente seguro</span></div>
     </div>
-    <div class="unico2">PAGAMENTO ÚNICO • SEM MENSALIDADE • PIX OU CARTÃO • 🔒 AMBIENTE SEGURO</div>
     <div class="acesso">
       <div><b>💳</b><i>PASSO 1</i>Você paga por Pix ou cartão</div>
       <div><b>📩</b><i>PASSO 2</i>Recebe o acesso no e-mail em poucos minutos</div>
@@ -467,14 +450,6 @@ footer p{margin-bottom:8px}
   document.querySelectorAll(".js-preco-num").forEach(e => e.textContent = CONFIG.preco);
   const parc = document.querySelector(".js-parc");
   if (CONFIG.parcelas) parc.textContent = "ou " + CONFIG.parcelas; else parc.remove();
-
-  // plano básico (só aparece com preço e link preenchidos)
-  const pb = document.getElementById("planoBasico");
-  if (CONFIG.precoBasico && CONFIG.checkoutBasico) {
-    document.querySelector(".js-preco-basico").textContent = CONFIG.precoBasico;
-    const cb = document.getElementById("ctaBasico"); cb.href = CONFIG.checkoutBasico;
-    cb.addEventListener("click", () => { try { if (window.fbq) fbq("track", "InitiateCheckout", { content_name: "Basico" }); } catch (e) {} });
-  } else { pb.remove(); document.getElementById("planos").classList.add("um"); }
 
   // depoimentos reais
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
