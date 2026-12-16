@@ -471,7 +471,7 @@ footer p{margin-bottom:8px}
   // links de checkout (o primeiro botão do topo leva até a oferta)
   document.querySelectorAll("[data-cta]").forEach(a => {
     if (a.getAttribute("href") !== "#oferta") a.href = CONFIG.checkout;
-    a.addEventListener("click", () => { try { if (window.fbq && a.getAttribute("href") !== "#oferta") fbq("track", "InitiateCheckout"); } catch (e) {} });
+    // InitiateCheckout é enviado pela própria Kiwify quando o checkout abre (evita contagem dupla)
   });
 
   // vídeo do topo
