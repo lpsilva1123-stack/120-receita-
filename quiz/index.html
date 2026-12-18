@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Descubra seu plano fit ideal | 120 Receitas Fitness</title>
+<meta name="description" content="Responda 8 perguntas rápidas e descubra quais receitas fit combinam com a sua rotina.">
+<meta name="theme-color" content="#0b2219">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#0b2219;--verde2:#123528;--verde3:#1d7a55;--ouro:#f5b82e;--creme:#fff8ec;--texto:#16221c;--cinza:#5d6b63;--linha:#e7e0d2}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--creme);color:var(--texto);font-family:Inter,system-ui,sans-serif}
+body{min-height:100vh}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.topo{background:var(--verde);color:#fff;padding:14px 18px 12px;position:sticky;top:0;z-index:5}
+.topo .marca{font:900 15px Montserrat,sans-serif;letter-spacing:.5px}
+.topo .marca span{color:var(--ouro)}
+.barra{height:6px;background:rgba(255,255,255,.15);border-radius:9px;margin-top:10px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--ouro);border-radius:9px;transition:width .35s}
+.passo{font-size:12px;color:#cfe0d6;margin-top:6px;display:flex;justify-content:space-between}
+.passo button{background:none;border:0;color:#cfe0d6;font:600 12px Inter;cursor:pointer}
+main{flex:1;padding:22px 18px 30px}
+.tela{display:none;animation:entra .35s ease}
+.tela.on{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font:900 30px/1.1 Montserrat,sans-serif;color:var(--verde);letter-spacing:-.5px}
+h1 em,h2 em{font-style:normal;color:var(--verde3)}
+h2{font:800 23px/1.2 Montserrat,sans-serif;color:var(--verde);margin-bottom:6px}
+.sub{color:var(--cinza);font-size:15px;line-height:1.45;margin-top:10px}
+.capa{border-radius:20px;overflow:hidden;margin:18px 0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:118px 118px;gap:4px}
+.capa img{width:100%;height:100%;object-fit:cover}
+.selos{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.selos span{background:#fff;border:1px solid var(--linha);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--verde)}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:18px;font:800 18px Montserrat,sans-serif;background:var(--verde3);color:#fff;cursor:pointer;text-align:center;text-decoration:none;box-shadow:0 8px 20px rgba(29,122,85,.28);margin-top:16px}
+.btn.ouro{background:linear-gradient(180deg,#ffd15a,#f5b82e);color:var(--verde);box-shadow:0 8px 20px rgba(245,184,46,.35)}
+.btn:active{transform:scale(.98)}
+.mini{font-size:12px;color:var(--cinza);text-align:center;margin-top:10px}
+.dica{font-size:13px;color:var(--cinza);margin-bottom:16px}
+.ops{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.op{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--linha);border-radius:16px;padding:15px 14px;font:600 16px/1.3 Inter;color:var(--texto);text-align:left;cursor:pointer;width:100%}
+.op .em{font-size:24px;width:34px;text-align:center;flex:none}
+.op.sel{border-color:var(--verde3);background:#eef8f2}
+.op:active{transform:scale(.99)}
+.loader{text-align:center;padding-top:30px}
+.anel{width:86px;height:86px;border-radius:50%;border:8px solid #e3eee8;border-top-color:var(--verde3);margin:0 auto 22px;animation:gira 1s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.checks{list-style:none;text-align:left;margin:20px auto 0;max-width:320px}
+.checks li{padding:9px 0;color:#a8b3ad;font-weight:600;font-size:15px;transition:color .3s}
+.checks li.ok{color:var(--verde)}
+.checks li.ok::before{content:"✓ ";color:var(--verde3);font-weight:900}
+.perfil{background:var(--verde);color:#fff;border-radius:22px;padding:22px 20px;margin-top:4px}
+.perfil small{font:800 12px Montserrat;letter-spacing:2px;color:var(--ouro)}
+.perfil h2{color:#fff;font-size:26px;margin:6px 0 8px}
+.perfil p{color:#dbe8e0;font-size:15px;line-height:1.5}
+.bloco{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:18px;margin-top:16px}
+.bloco h3{font:800 18px Montserrat;color:var(--verde);margin-bottom:10px}
+.bloco ul{list-style:none}
+.bloco li{padding:8px 0 8px 30px;position:relative;font-size:15px;line-height:1.4}
+.bloco li::before{content:"✓";position:absolute;left:0;top:7px;width:22px;height:22px;border-radius:50%;background:var(--verde3);color:#fff;font:900 13px/22px Inter;text-align:center}
+.receitas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.rc{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--linha)}
+.rc img{width:100%;height:120px;object-fit:cover;display:block}
+.rc b{display:block;font-size:13px;line-height:1.25;padding:8px 9px 2px}
+.rc span{display:block;font-size:12px;color:var(--cinza);padding:0 9px 9px}
+.conta{background:#fff4d6;border:1px solid #f2d88f;border-radius:18px;padding:16px;margin-top:16px;font-size:15px;line-height:1.5;color:#5a4300}
+.conta b{color:#3d2e00}
+.oferta{background:var(--verde);color:#fff;border-radius:22px;padding:22px 20px;margin-top:18px;text-align:center}
+.oferta .t{font:800 16px Montserrat;color:var(--ouro);letter-spacing:.5px}
+.oferta .preco{font:900 54px/1 Montserrat;margin:10px 0 4px}
+.oferta .preco sup{font-size:20px;vertical-align:top;position:relative;top:9px;margin-right:2px}
+.oferta .q{font-size:14px;color:#cfe0d6}
+.oferta ul{list-style:none;text-align:left;margin:16px 0 4px}
+.oferta li{padding:6px 0 6px 26px;position:relative;font-size:15px}
+.oferta li::before{content:"✓";position:absolute;left:0;color:var(--ouro);font-weight:900}
+.garantia{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:18px;padding:14px;margin-top:14px}
+.garantia .s{flex:none;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd66b,#f5b82e 60%,#d99a12);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--verde);font:900 22px/1 Montserrat}
+.garantia .s small{font-size:9px;letter-spacing:1px}
+.garantia p{font-size:14px;line-height:1.4;color:var(--texto)}
+.link2{display:block;text-align:center;margin-top:14px;color:var(--verde3);font-weight:700;font-size:14px}
+.aviso{font-size:11px;color:var(--cinza);text-align:center;margin-top:22px;line-height:1.4}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topo">
+    <div class="marca">120 RECEITAS <span>FITNESS</span></div>
+    <div class="barra"><i id="barra"></i></div>
+    <div class="passo"><button id="voltar" type="button" hidden>← Voltar</button><span id="passo">Leva menos de 1 minuto</span></div>
+  </header>
+  <main id="app">
+
+    <section class="tela on" id="t-inicio">
+      <h1>Descubra o seu <em>plano fit ideal</em> em 1 minuto</h1>
+      <p class="sub">Responda 8 perguntas rápidas sobre a sua rotina e veja quais receitas e qual jeito de se organizar combinam com você.</p>
+      <div class="capa"><img src="../fotos/037.jpg" alt=""><img src="../fotos/001.jpg" alt=""><img src="../fotos/028.jpg" alt=""><img src="../fotos/077.jpg" alt=""></div>
+      <div class="selos"><span>⏱ 1 minuto</span><span>🔒 Sem cadastro</span><span>🥗 Resultado na hora</span></div>
+      <button class="btn" id="comecar" type="button">Começar o quiz</button>
+      <p class="mini">Sem perguntas sobre peso ou medidas.</p>
+    </section>
+
+    <section class="tela" id="t-pergunta">
+      <h2 id="q-titulo"></h2>
+      <p class="dica" id="q-dica"></p>
+      <div class="ops" id="q-ops"></div>
+    </section>
+
+    <section class="tela" id="t-analise">
+      <div class="loader">
+        <div class="anel"></div>
+        <h2>Montando o seu plano…</h2>
+        <ul class="checks" id="checks">
+          <li>Analisando a sua rotina</li>
+          <li>Separando receitas que cabem no seu tempo</li>
+          <li>Ajustando para o seu objetivo</li>
+          <li>Montando a sua semana</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tela" id="t-resultado">
+      <div class="perfil">
+        <small>SEU PERFIL</small>
+        <h2 id="r-nome"></h2>
+        <p id="r-texto"></p>
+      </div>
+
+      <div class="bloco">
+        <h3>O que vai funcionar para você</h3>
+        <ul id="r-plano"></ul>
+      </div>
+
+      <div class="bloco">
+        <h3 id="r-tit-rec">Receitas que combinam com você</h3>
+        <div class="receitas" id="r-receitas"></div>
+      </div>
+
+      <div class="conta" id="r-conta" hidden></div>
+
+      <div class="oferta">
+        <div class="t">O SEU PLANO ESTÁ NO E-BOOK</div>
+        <div class="preco"><sup>R$</sup>19,90</div>
+        <div class="q">pagamento único • acesso na hora no celular</div>
+        <ul>
+          <li>120 receitas fit com tempo de preparo e proteína</li>
+          <li>Cardápio de 7 dias pronto</li>
+          <li>Semana de 10 marmitas com lista de compras</li>
+          <li>Doces fit: brigadeiro, brownie e mousses</li>
+          <li>Busca por receita e favoritos no celular</li>
+        </ul>
+        <a class="btn ouro" id="cta" href="#">Quero o meu plano por R$ 19,90</a>
+      </div>
+
+      <div class="garantia">
+        <div class="s">7<small>DIAS</small></div>
+        <p><b>Faça qualquer receita.</b> Se não gostar, é só pedir o reembolso em até 7 dias e receber 100% do valor de volta.</p>
+      </div>
+
+      <a class="link2" href="../">Ver todos os detalhes do e-book →</a>
+      <p class="aviso">Este material não substitui a orientação de nutricionista ou médico. Os valores nutricionais são estimativas médias por porção.</p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+const CONFIG = {
+  checkout: "https://pay.kiwify.com.br/bKlslOz",
+  pixel: "1120422277765458"
+};
+
+const R = {
+  "001":{n:"Crepioca de Frango com Requeijão Light",t:"10 min",p:23},
+  "002":{n:"Panqueca de Banana e Aveia",t:"10 min",p:11},
+  "005":{n:"Omelete de Claras com Espinafre e Tomate",t:"10 min",p:23},
+  "021":{n:"Frango Assado com Ervas e Laranja",t:"50 min + marinada",p:35},
+  "028":{n:"Salmão Assado com Crosta de Gergelim",t:"25 min",p:27},
+  "037":{n:"Frango à Parmegiana Fit de Forno",t:"40 min",p:36},
+  "066":{n:"Brownie Fit de Batata-Doce e Cacau",t:"35 min",p:4},
+  "077":{n:"Brigadeiro Cremoso de Colher com Cacau",t:"15 min",p:6},
+  "084":{n:"Lasanha de Abobrinha com Ricota",t:"40 min",p:8}
+};
+
+const Q = [
+  {id:"dor",t:"O que mais te atrapalha a comer bem hoje?",d:"Escolha a que mais pesa.",o:[
+    ["tempo","⏰","Falta de tempo pra cozinhar"],
+    ["ideia","🤔","Nunca sei o que fazer, acabo repetindo tudo"],
+    ["sabor","😩","Comida fit sem graça, eu enjoo rápido"],
+    ["delivery","🛵","Acabo pedindo delivery ou comendo besteira"],
+    ["doce","🍫","A vontade de doce sempre vence"]]},
+  {id:"tempo",t:"Quanto tempo você tem pra cozinhar num dia normal?",o:[
+    ["15","⚡","Até 15 minutos"],
+    ["30","🍳","De 15 a 30 minutos"],
+    ["60","🥘","Mais de 30 minutos"],
+    ["semana","🍱","Prefiro cozinhar uma vez e deixar a semana pronta"]]},
+  {id:"refeicao",t:"Em qual refeição a sua alimentação mais desanda?",o:[
+    ["cafe","☕","No café da manhã, saio sem comer direito"],
+    ["almoco","🍽️","No almoço do dia a dia"],
+    ["lanche","🥪","No lanche da tarde"],
+    ["jantar","🌙","No jantar, chego cansado(a) e como qualquer coisa"]]},
+  {id:"delivery",t:"Quantas vezes por semana você pede delivery ou come na rua?",o:[
+    ["0","🏠","Quase nunca"],
+    ["2","🛵","1 ou 2 vezes"],
+    ["4","🛵🛵","3 ou 4 vezes"],
+    ["6","📱","5 vezes ou mais"]]},
+  {id:"doce",t:"E o doce, como fica?",o:[
+    ["muito","🍫","Não vivo sem, todo dia bate a vontade"],
+    ["as_vezes","🍰","Às vezes, mais no fim de semana"],
+    ["pouco","🍎","Raramente sinto falta"]]},
+  {id:"objetivo",t:"Qual é o seu objetivo principal agora?",o:[
+    ["energia","⚡","Ter mais disposição no dia a dia"],
+    ["proteina","💪","Bater a proteína e render mais no treino"],
+    ["comer_bem","🥗","Comer melhor sem viver de dieta"],
+    ["organizar","📋","Organizar a comida da casa"]]},
+  {id:"quem",t:"Pra quem você cozinha?",o:[
+    ["eu","🙋","Só pra mim"],
+    ["casal","👫","Pra mim e mais uma pessoa"],
+    ["familia","👨‍👩‍👧","Pra família toda"]]},
+  {id:"tentou",t:"O que você já tentou e não durou?",d:"Sem julgamento, quase todo mundo passa por isso.",o:[
+    ["dieta","📄","Dieta da internet, muito restrita"],
+    ["receitas","🔎","Receitas soltas do Instagram e YouTube"],
+    ["marmita","🛒","Marmita pronta comprada, ficou caro"],
+    ["nada","🚀","Ainda não tentei nada organizado"]]}
+];
+
+const A = {};
+let i = 0;
+const $ = s => document.querySelector(s);
+const telas = ["t-inicio","t-pergunta","t-analise","t-resultado"];
+function mostra(id){ telas.forEach(t => $("#"+t).classList.toggle("on", t===id)); window.scrollTo(0,0); }
+function px(ev, data, custom){ try{ if(window.fbq){ custom ? fbq("trackCustom", ev, data||{}) : fbq("track", ev, data||{}); } }catch(e){} }
+function barra(){ $("#barra").style.width = Math.round((i)/(Q.length)*100) + "%"; }
+
+function pergunta(){
+  const q = Q[i];
+  $("#q-titulo").textContent = q.t;
+  $("#q-dica").textContent = q.d || "";
+  $("#q-dica").hidden = !q.d;
+  const box = $("#q-ops"); box.innerHTML = "";
+  q.o.forEach(([v,em,txt]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "op" + (A[q.id]===v ? " sel" : "");
+    b.innerHTML = '<span class="em">'+em+'</span><span>'+txt+'</span>';
+    b.onclick = () => { A[q.id] = v; b.classList.add("sel"); setTimeout(proxima, 220); };
+    box.appendChild(b);
+  });
+  $("#passo").textContent = "Pergunta " + (i+1) + " de " + Q.length;
+  $("#voltar").hidden = false;
+  barra(); mostra("t-pergunta");
+}
+function proxima(){ i++; if(i < Q.length) pergunta(); else analisa(); }
+$("#voltar").onclick = () => { if(i>0){ i--; pergunta(); } else { $("#voltar").hidden = true; $("#passo").textContent="Leva menos de 1 minuto"; mostra("t-inicio"); } };
+$("#comecar").onclick = () => { px("QuizIniciado", {}, true); i = 0; pergunta(); };
+
+function analisa(){
+  $("#barra").style.width = "100%"; $("#passo").textContent = "Quase lá"; $("#voltar").hidden = true;
+  mostra("t-analise");
+  const lis = [...document.querySelectorAll("#checks li")];
+  lis.forEach((li,k) => setTimeout(() => li.classList.add("ok"), 550*(k+1)));
+  setTimeout(resultado, 550*lis.length + 500);
+}
+
+function resultado(){
+  const perfis = {
+    tempo:{n:"Rotina Corrida",t:"Você quer comer bem, mas o dia não te dá tempo. O que resolve não é força de vontade, é ter receitas rápidas já escolhidas e a semana adiantada."},
+    ideia:{n:"Sem Ideias na Cozinha",t:"O seu problema não é falta de vontade, é abrir a geladeira e não saber o que fazer. Com um cardápio pronto e opções variadas, a decisão já vem tomada."},
+    sabor:{n:"Paladar Exigente",t:"Você até começa, mas enjoa da comida sem graça. O caminho é comida fit com gosto de comida de verdade: parmegiana, lasanha, panqueca."},
+    delivery:{n:"Refém do Delivery",t:"Quando a fome aperta e não tem nada pronto, o delivery ganha. Com marmitas prontas na geladeira, a opção mais fácil passa a ser a sua comida."},
+    doce:{n:"Formiguinha",t:"A vontade de doce derruba os seus planos. Em vez de cortar o doce, o segredo é ter versões fit gostosas pra quando a vontade bater."}
+  };
+  const p = perfis[A.dor] || perfis.ideia;
+  $("#r-nome").textContent = "Perfil " + p.n;
+  $("#r-texto").textContent = p.t;
+
+  const plano = [];
+  if (A.tempo === "15") plano.push("Começar pelas receitas de 10 a 15 minutos, como crepioca, omelete e panqueca");
+  else if (A.tempo === "30") plano.push("Usar receitas de até 30 minutos no dia a dia e deixar as mais elaboradas pro fim de semana");
+  else if (A.tempo === "semana") plano.push("Seguir a Semana de 10 Marmitas: cozinhar uma vez, com a lista de compras pronta, e ter a semana resolvida");
+  else plano.push("Variar entre receitas rápidas e pratos de forno, como a parmegiana fit");
+  const ref = {cafe:"Ter 3 ou 4 cafés da manhã fixos e rápidos pra não sair de casa sem comer",almoco:"Deixar o almoço resolvido com marmitas prontas da semana",lanche:"Ter lanches com proteína prontos, pra não cair na besteira da tarde",jantar:"Ter jantares rápidos e leves pra quando chegar cansado(a)"};
+  plano.push(ref[A.refeicao] || ref.almoco);
+  if (A.doce === "muito" || A.dor === "doce") plano.push("Incluir um doce fit na semana: brigadeiro de colher, brownie de batata-doce ou mousse");
+  const obj = {energia:"Montar pratos equilibrados, sem pular refeições, pra ter mais disposição",proteina:"Escolher as receitas pela proteína, que vem indicada em cada uma",comer_bem:"Comer comida de verdade em versão fit, sem dieta restrita",organizar:"Usar o cardápio de 7 dias pra organizar a comida da casa"};
+  plano.push(obj[A.objetivo] || obj.comer_bem);
+  if (A.quem === "familia") plano.push("Fazer receitas que rendem 4 porções e agradam a família toda");
+  $("#r-plano").innerHTML = plano.map(x => "<li>"+x+"</li>").join("");
+
+  let ids;
+  if (A.dor === "doce" || A.doce === "muito") ids = ["077","066","037","001"];
+  else if (A.tempo === "15") ids = ["001","005","002","077"];
+  else if (A.objetivo === "proteina") ids = ["037","021","028","001"];
+  else if (A.dor === "sabor") ids = ["037","084","028","066"];
+  else if (A.tempo === "semana" || A.dor === "delivery") ids = ["037","021","084","077"];
+  else ids = ["037","001","028","066"];
+  $("#r-receitas").innerHTML = ids.map(k => '<div class="rc"><img src="../fotos/'+k+'.jpg" alt=""><b>'+R[k].n+'</b><span>'+R[k].t+' • '+R[k].p+' g de proteína</span></div>').join("");
+
+  const vezes = parseInt(A.delivery || "0", 10);
+  const conta = $("#r-conta");
+  if (vezes >= 2) {
+    conta.innerHTML = "<b>Faça a conta:</b> pedindo delivery " + (vezes===6 ? "5 vezes ou mais" : (vezes===4 ? "3 ou 4 vezes" : "1 ou 2 vezes")) + " por semana, com o valor de mais ou menos um pedido você leva o e-book inteiro, com receitas pra usar o ano todo.";
+    conta.hidden = false;
+  } else conta.hidden = true;
+
+  const qs = location.search.replace(/^\?/, "");
+  const extra = "src=quiz" + (qs ? "&" + qs : "");
+  $("#cta").href = CONFIG.checkout + (CONFIG.checkout.includes("?") ? "&" : "?") + extra;
+  $("#cta").onclick = () => px("QuizCliqueComprar", {perfil:p.n}, true);
+
+  $("#passo").textContent = "Seu resultado";
+  mostra("t-resultado");
+  px("ViewContent", {content_name:"Resultado do quiz", content_category:p.n});
+  px("QuizConcluido", Object.assign({perfil:p.n}, A), true);
+}
+</script>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq("init", CONFIG.pixel); fbq("track", "PageView");
+</script>
+</body>
+</html>
