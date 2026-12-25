@@ -12,7 +12,7 @@
 <script>
 /* ==================== CONFIGURE AQUI ==================== */
 const CONFIG = {
-  checkout: "https://pay.kiwify.com.br/bKlslOz",   // link do checkout
+  checkout: "https://pay.cakto.com.br/36nfh6j_1545569",   // link do checkout
   preco: "19,90",                                    // só o número, sem R$
   parcelas: "",                                   // ex.: "3x de R$ 9,90" (deixe vazio para esconder)
   video: "vsl.mp4",                               // link do vídeo: .mp4, YouTube ou embed (deixe vazio para mostrar a imagem)
@@ -474,7 +474,7 @@ footer p{margin-bottom:8px}
   // links de checkout (o primeiro botão do topo leva até a oferta)
   document.querySelectorAll("[data-cta]").forEach(a => {
     if (a.getAttribute("href") !== "#oferta") a.href = CONFIG.checkout;
-    // InitiateCheckout é enviado pela própria Kiwify quando o checkout abre (evita contagem dupla)
+    // InitiateCheckout é enviado pela própria Cakto quando o checkout abre (evita contagem dupla)
   });
 
   // vídeo do topo
